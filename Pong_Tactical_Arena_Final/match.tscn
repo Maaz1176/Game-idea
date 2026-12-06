@@ -1,0 +1,266 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://match.gd" id="1"]
+[ext_resource type="Script" path="res://arena.gd" id="2"]
+[ext_resource type="Script" path="res://hud.gd" id="3"]
+[ext_resource type="Script" path="res://match_menu.gd" id="4"]
+[ext_resource type="Script" path="res://power_picker.gd" id="5"]
+[ext_resource type="Script" path="res://pause_menu.gd" id="6"]
+
+[ext_resource type="Script" path="res://menu_visuals.gd" id="7"]
+[ext_resource type="Script" path="res://rules_screen.gd" id="8"]
+
+[node name="Match" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Arena" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="HUD" type="Node2D" parent="."]
+z_index = 10
+script = ExtResource("3")
+
+[node name="PickerLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Picker" type="Control" parent="PickerLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("5")
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+
+[node name="Menu" type="Control" parent="MenuLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4")
+
+[node name="Scrim" type="ColorRect" parent="MenuLayer/Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.018, 0.035, 0.08, 0.73)
+
+[node name="Decor" type="Node2D" parent="MenuLayer/Menu"]
+script = ExtResource("7")
+
+[node name="Center" type="CenterContainer" parent="MenuLayer/Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="MenuLayer/Menu/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(632, 368)
+layout_mode = 2
+
+[node name="Inset" type="MarginContainer" parent="MenuLayer/Menu/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 33
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 33
+
+[node name="Content" type="VBoxContainer" parent="MenuLayer/Menu/Center/Card/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Title" type="Label" parent="MenuLayer/Menu/Center/Card/Inset/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="MenuLayer/Menu/Center/Card/Inset/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="Options" type="VBoxContainer" parent="MenuLayer/Menu/Center/Card/Inset/Content"]
+layout_mode = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="DifficultyCaption" type="Label" parent="MenuLayer/Menu/Center/Card/Inset/Content/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "CHOOSE CPU DIFFICULTY"
+
+[node name="Levels" type="HBoxContainer" parent="MenuLayer/Menu/Center/Card/Inset/Content/Options"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Normal" type="Button" parent="MenuLayer/Menu/Center/Card/Inset/Content/Options/Levels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 47)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "NORMAL"
+
+[node name="Rival" type="Button" parent="MenuLayer/Menu/Center/Card/Inset/Content/Options/Levels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 47)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "RIVAL"
+
+[node name="Ace" type="Button" parent="MenuLayer/Menu/Center/Card/Inset/Content/Options/Levels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 47)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "ACE"
+
+[node name="DifficultyHint" type="Label" parent="MenuLayer/Menu/Center/Card/Inset/Content/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "SELECTED: NORMAL   •   CLICK A LEVEL OR USE LEFT / RIGHT"
+
+[node name="ActionsInset" type="MarginContainer" parent="MenuLayer/Menu/Center/Card/Inset/Content"]
+layout_mode = 2
+theme_override_constants/margin_top = 23
+
+[node name="Actions" type="HBoxContainer" parent="MenuLayer/Menu/Center/Card/Inset/Content/ActionsInset"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Start" type="Button" parent="MenuLayer/Menu/Center/Card/Inset/Content/ActionsInset/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(176, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="Quit" type="Button" parent="MenuLayer/Menu/Center/Card/Inset/Content/ActionsInset/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(121, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Quit"
+
+[node name="Rules" type="Control" parent="MenuLayer/Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("8")
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="Pause" type="Control" parent="PauseLayer"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("6")
+
+[node name="Scrim" type="ColorRect" parent="PauseLayer/Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.018, 0.035, 0.08, 0.80)
+
+[node name="Center" type="CenterContainer" parent="PauseLayer/Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="PauseLayer/Pause/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 255)
+layout_mode = 2
+
+[node name="Inset" type="MarginContainer" parent="PauseLayer/Pause/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 30
+
+[node name="Content" type="VBoxContainer" parent="PauseLayer/Pause/Center/Card/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="PauseLayer/Pause/Center/Card/Inset/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+text = "GAME PAUSED"
+
+[node name="Detail" type="Label" parent="PauseLayer/Pause/Center/Card/Inset/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "TAKE A BREAK. THE ARENA CAN WAIT."
+
+[node name="ActionsInset" type="MarginContainer" parent="PauseLayer/Pause/Center/Card/Inset/Content"]
+layout_mode = 2
+theme_override_constants/margin_top = 21
+
+[node name="Actions" type="HBoxContainer" parent="PauseLayer/Pause/Center/Card/Inset/Content/ActionsInset"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Resume" type="Button" parent="PauseLayer/Pause/Center/Card/Inset/Content/ActionsInset/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(176, 51)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "RESUME"
+
+[node name="Restart" type="Button" parent="PauseLayer/Pause/Center/Card/Inset/Content/ActionsInset/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(176, 51)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "RESTART"
+
+[node name="Hint" type="Label" parent="PauseLayer/Pause/Center/Card/Inset/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "ESC  /  RESUME"
